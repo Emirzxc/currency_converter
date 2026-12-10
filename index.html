@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convertly — Currency Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="money.png" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <span class="brand">Convertly</span>
+    <h1>Currency Converter</h1>
+    <p>Clear exchange rates for wherever life takes you.</p>
+  </header>
+
+  <main class="layout">
+    <!-- Main converter card -->
+    <section class="card converter" aria-label="Currency converter">
+      <div class="banner">
+        <span class="badge" id="statusBadge">LIVE RATES</span>
+        <span id="statusText">Loading exchange rates…</span>
+        <button id="retryBtn" class="retry" hidden>Retry</button>
+      </div>
+
+      <div class="body">
+        <label class="eyebrow" for="amount">YOU SEND</label>
+        <div class="row">
+          <div class="field input-field">
+            <input id="amount" type="text" inputmode="decimal" value="1000" autocomplete="off" aria-describedby="amountError">
+          </div>
+          <div class="field select-field" id="fromBox" tabindex="0" role="button" aria-label="Choose source currency">
+            <span class="coin" id="fromCoin">$</span>
+            <select id="from" aria-label="From currency"></select>
+            <span class="sub" id="fromName"></span>
+          </div>
+        </div>
+        <p class="error" id="amountError" role="alert"></p>
+
+        <div class="divider"><button id="swap" class="swap" aria-label="Swap currencies" title="Swap currencies">⇄</button></div>
+
+        <span class="eyebrow">THEY RECEIVE</span>
+        <div class="row">
+          <div class="field result-field"><output id="result">—</output></div>
+          <div class="field select-field" id="toBox" tabindex="0" role="button" aria-label="Choose target currency">
+            <span class="coin" id="toCoin">€</span>
+            <select id="to" aria-label="To currency"></select>
+            <span class="sub" id="toName"></span>
+          </div>
+        </div>
+
+        <div class="quick"><span>Quick add</span>
+          <div><button data-add="10">+10</button><button data-add="50">+50</button><button data-add="100">+100</button><button data-add="500">+500</button></div>
+        </div>
+
+        <div class="rate-box">
+          <div>
+            <span class="eyebrow blue">CURRENT RATE</span>
+            <strong id="rateMain">—</strong>
+            <small id="rateInverse"></small>
+          </div>
+          <div class="right"><span>Last updated</span><small id="updated">—</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- History card -->
+    <aside class="side">
+      <section class="card chart-card" aria-label="Rate chart">
+        <div class="h-head">
+          <div><span class="eyebrow blue">↗ RATE TREND</span><h2 id="chartTitle">USD to EUR</h2></div>
+          <span class="change" id="chartChange">—</span>
+        </div>
+        <div class="stats"><div><small>Current</small><b id="stCur">—</b></div><div><small>High</small><b id="stHigh">—</b></div><div><small>Low</small><b id="stLow">—</b></div></div>
+        <div class="tabs" id="rangeTabs"><button data-r="1W" class="on">1W</button><button data-r="1M">1M</button><button data-r="1Y">1Y</button><button data-r="5Y">5Y</button></div>
+        <div class="chart-wrap"><svg id="chart" viewBox="0 0 520 244" role="img" aria-label="Exchange rate chart"></svg><div id="chartTip" class="tip" hidden></div><p id="chartMsg" class="chart-msg">Loading chart…</p></div>
+        <p class="note">The API publishes one rate per day, so each point on the chart is a daily rate.</p>
+      </section>
+      <section class="card history" aria-label="Recent conversions">
+      <div class="h-head">
+        <div><span class="eyebrow blue">↗ RECENT CONVERSIONS</span><h2>Last 5</h2></div>
+        <button id="clearHistory" class="ghost">Clear</button>
+      </div>
+      <ul id="historyList"></ul>
+      <p class="empty" id="historyEmpty">No conversions yet. Enter an amount to get started.</p>
+      </section>
+    </aside>
+  </main>
+
+  <section class="card multi" aria-label="Multi-currency view">
+    <div class="h-head">
+      <div><span class="eyebrow blue">⇄ ALL AT ONCE</span><h2>Multi-currency view</h2><p class="note2" id="multiNote">—</p></div>
+      <div class="add-wrap" id="addBox" tabindex="0" role="button"><span class="ghost">+ Add currency</span><select id="multiAdd" aria-label="Add currency"></select></div>
+    </div>
+    <div class="tiles" id="multiTiles"></div>
+  </section>
+
+  <section class="features">
+    <div><i>●</i><b>Live rates</b><small>Updated daily from the API</small></div>
+    <div><i>●</i><b id="countCur">— currencies</b><small>Choose any pair</small></div>
+    <div><i>●</i><b>History saved</b><small>Kept in your browser</small></div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/api.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/picker.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
